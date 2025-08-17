@@ -1,0 +1,205 @@
+Prompt to paste into Replit (full, copy-paste)
+
+Project name: sr-studio-website
+Goal: Build a responsive, accessible, production-ready React website for SR Studio (photography & video services). Must include contact details, feedback form, homepage showcasing work and reviews, services pages (pre-wedding, wedding, commercial, cinematic film), premium interactive background/effects, and dark/light mode.
+
+High-level requirements
+
+React (Vite or Create React App) SPA with routing.
+
+Modern UI using TailwindCSS + utility classes. Use Framer Motion and react-three-fiber (or a lightweight animated canvas) for premium interactive backgrounds and micro-interactions.
+
+Dark / Light mode toggle with persistent user preference (localStorage). Provide both class-based Tailwind dark mode and CSS variables fallback.
+
+Homepage: hero with interactive background, featured gallery grid (masonry or responsive), client testimonials carousel, short services summary, CTA to contact/booking.
+
+Services: dedicated pages for Pre-wedding shoots, Wedding, Commercial, Cinematic Film — each with hero, image/video examples, pricing or packages section (optional), and contact CTA.
+
+Contact & Feedback: Contact details section (phone, Instagram handle) + contact form that sends email (use Formspree / EmailJS / Netlify Functions) + feedback/testimonial submission form (stores to a simple serverless endpoint or Google Sheets). Validate inputs, show success/error states.
+
+Media: optimized image gallery with lazy loading, blur-up placeholders, lightbox. Support video embedding (HLS if needed) for cinematic reels using react-player or native <video>.
+
+Admin-friendly reviews: seed initial reviews in a JSON file and build a simple admin UI (protected by a passphrase stored in env) to add/edit reviews — or provide instructions for manual edits.
+
+Accessibility: semantic markup, keyboard navigation, alt on images, proper form labels, good color contrast in both modes.
+
+Performance & SEO: prefetch hero images, add meta tags, sitemap, OG tags for social sharing. Provide instructions to deploy (Vercel / Netlify).
+
+Tests: basic unit tests for components (Jest + React Testing Library) and at least one integration test for form submission (mocked).
+
+Deliverables: README with setup, env vars, deploy steps, and how to maintain content (gallery, reviews).
+
+Tech stack & packages (install these)
+
+react, react-dom, react-router-dom
+
+vite (if using Vite)
+
+tailwindcss, postcss, autoprefixer
+
+framer-motion
+
+three, @react-three/fiber, @react-three/drei (for optional interactive 3D background — include an easier Canvas fallback)
+
+react-player (video)
+
+react-icons
+
+clsx or classnames
+
+axios or fetch (for form calls)
+
+react-lazyload or use native loading="lazy" + intersection observer utility
+
+react-modal or yet-another-react-lightbox
+
+formspree-js or @formspree/react (or instructions for Netlify functions / Vercel serverless)
+
+jest, @testing-library/react, @testing-library/jest-dom (devDeps)
+
+Project structure (suggested)
+
+/src
+  /components
+    Navbar.jsx
+    Footer.jsx
+    HeroInteractive.jsx   // react-three-fiber or canvas fallback
+    Gallery.jsx
+    Lightbox.jsx
+    TestimonialCarousel.jsx
+    ServiceCard.jsx
+    ContactForm.jsx
+    FeedbackForm.jsx
+    DarkModeToggle.jsx
+  /pages
+    Home.jsx
+    Services.jsx
+    ServiceDetail.jsx
+    Contact.jsx
+    GalleryPage.jsx
+    AdminReviews.jsx
+  /lib
+    api.js
+    formHandlers.js
+  /data
+    reviews.json
+    gallery.json
+  App.jsx
+  main.jsx
+  index.css (tailwind)
+
+
+UX / UI details
+
+Hero: big headline: “SR Studio — Cinematic wedding & event photography” + short tagline + CTA “Book a Shoot” and “View Portfolio”. The hero background should be an elegant interactive effect (parallax particles or subtle 3D light) that performs well on mobile (auto-disabled on low-power devices).
+
+Gallery: responsive grid with 2–4 columns depending on breakpoint. Clicking opens a lightbox with caption and metadata (location, date, service type).
+
+Testimonials: autoplay carousel with pause on hover & manual controls; allow star rating display.
+
+Contact panel: show phone 9893822429 and Instagram @sr.studio_8827 prominently; include map embed (optional).
+
+Visual design: modern, cinematic — lots of negative space, large images, rounded cards, soft shadows, subtle gradients. Provide both dark and light color palettes.
+
+Dark/Light implementation
+
+Use Tailwind's dark class strategy ('class' mode).
+
+Create a useTheme hook to read/write theme to localStorage. Add system preference fallback via prefers-color-scheme.
+
+Provide CSS variables for core colors so JS-free pages still render correctly.
+
+Forms & backend
+
+Use Formspree or EmailJS for immediate MVP. Provide optional serverless endpoint sample (Vercel function) that saves feedback to JSON or sends email via nodemailer (requires SMTP env vars).
+
+Environment variables to include in .env:
+
+VITE_FORMSPREE_ID or REACT_APP_FORMSPREE_ID
+
+ADMIN_PASSPHRASE (for quick admin UI)
+
+GOOGLE_ANALYTICS_ID (optional)
+
+SMTP_HOST, SMTP_USER, SMTP_PASS (if using SMTP)
+
+Show user-friendly validation and rate-limiting (throttle submissions).
+
+Performance & image handling
+
+Provide an example script/notes to generate multiple responsive image sizes (e.g., via sharp or use Cloudinary). Use srcset & sizes.
+
+Lazy-load images and videos; preconnect to CDN if used.
+
+Developer tasks / acceptance criteria
+
+ Runs locally with npm install and npm run dev.
+
+ Dark/light toggle persists across reloads.
+
+ Contact & feedback forms work in demo (Formspree or mocked).
+
+ Gallery displays images and opens lightbox.
+
+ Testimonials are editable (via JSON) and display on homepage.
+
+ Interactive hero present and disabled on low-power devices.
+
+ Responsive across breakpoints and accessible (a11y).
+
+ README describes env setup, how to add images & reviews, and deployment instructions to Vercel.
+
+Extra niceties (bonus, if time)
+
+Admin upload panel for adding images (store in cloud storage like Cloudinary).
+
+Smooth page transitions via Framer Motion.
+
+WebP fallback for supported browsers.
+
+Tiny CMS integration (Sanity / Contentful / Netlify CMS) for non-dev content editing.
+
+Analytics events for “Contact Form Submitted” and “Book a Shoot clicked”.
+
+README / developer notes to generate
+
+Add clear instructions to run locally, set env variables, and deploy to Vercel. Include commands for building and running tests. Provide sample .env.example.
+
+Two small code snippets to include in the repo (optional — paste into Replit too)
+
+Theme hook (useTheme.js)
+
+import { useEffect, useState } from 'react';
+
+export function useTheme() {
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('sr_theme');
+      if (saved) return saved;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch (e) { return 'light'; }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') root.classList.add('dark');
+    else root.classList.remove('dark');
+    try { localStorage.setItem('sr_theme', theme); } catch (e) {}
+  }, [theme]);
+
+  return [theme, setTheme];
+}
+
+
+Example Contact form call (formspree)
+
+// formHandlers.js
+export async function submitContact(formData) {
+  const endpoint = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID}`;
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData
+  });
+  return res.json();
+}
