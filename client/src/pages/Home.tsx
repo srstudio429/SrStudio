@@ -10,7 +10,7 @@ export default function Home() {
   const services = [
     {
       title: 'Pre-Wedding',
-      description: 'Romantic and intimate pre-wedding sessions that capture your love story in beautiful locations.',
+      description: 'Pre-wedding sessions that capture your love story in beautiful locations.',
       icon: Heart,
       href: '/services/pre-wedding',
       gradient: 'bg-gradient-to-br from-pink-500 to-purple-600',
