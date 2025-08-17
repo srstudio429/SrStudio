@@ -1,0 +1,34 @@
+[
+  {
+    "id": "1",
+    "name": "Anita & Suresh",
+    "service": "Wedding Photography",
+    "rating": 5,
+    "testimonial": "SR Studio captured our wedding day perfectly! Every moment was beautifully documented, and the quality of their work exceeded our expectations. Highly recommended!",
+    "approved": true
+  },
+  {
+    "id": "2",
+    "name": "Riya & Prateek",
+    "service": "Pre-Wedding Photography",
+    "rating": 5,
+    "testimonial": "Outstanding pre-wedding shoot! The team was professional, creative, and made us feel comfortable throughout. The photos came out stunning and captured our love story beautifully.",
+    "approved": true
+  },
+  {
+    "id": "3",
+    "name": "Meera Kapoor",
+    "service": "Commercial Photography",
+    "rating": 5,
+    "testimonial": "Exceptional commercial photography services! They understood our brand vision and delivered high-quality images that perfectly showcased our products. Professional and reliable.",
+    "approved": true
+  },
+  {
+    "id": "4",
+    "name": "Vikram & Deepika",
+    "service": "Cinematic Film",
+    "rating": 5,
+    "testimonial": "The cinematic film they created for our wedding was absolutely breathtaking! Every frame was like a work of art. We watch it often and it brings back all the beautiful memories.",
+    "approved": true
+  }
+]

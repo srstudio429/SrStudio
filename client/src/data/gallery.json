@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "src": "https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1200",
+    "alt": "Indian wedding ceremony",
+    "caption": "Traditional Indian Wedding Ceremony",
+    "location": "Mumbai, India",
+    "service": "Wedding Photography",
+    "featured": true
+  },
+  {
+    "id": "2",
+    "src": "https://images.unsplash.com/photo-1537633552985-df8429e8048b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    "alt": "Pre-wedding couple shoot",
+    "caption": "Romantic Pre-Wedding Session",
+    "location": "Goa, India",
+    "service": "Pre-Wedding Photography",
+    "featured": true
+  },
+  {
+    "id": "3",
+    "src": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=1000",
+    "alt": "Bridal portrait",
+    "caption": "Bridal Portrait with Traditional Jewelry",
+    "location": "Jaipur, India",
+    "service": "Wedding Photography",
+    "featured": true
+  },
+  {
+    "id": "4",
+    "src": "https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    "alt": "Corporate event",
+    "caption": "Corporate Event Documentation",
+    "location": "Delhi, India",
+    "service": "Commercial Photography",
+    "featured": true
+  }
+]
