@@ -2,7 +2,7 @@
 
 A modern, responsive React website for SR Studio offering photography and videography services including weddings, pre-weddings, commercial, and cinematic films.
 
-## 🌟 Features
+## 🌟 Featuresss
 
 - **Modern Design**: Cinematic design with dark/light theme support
 - **Interactive Elements**: Particle background, smooth animations, and micro-interactions
